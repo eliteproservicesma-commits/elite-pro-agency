@@ -22,7 +22,6 @@ import {
 import { NewsletterDemo } from '@/components/newsletter-demo';
 import { ClientProfileMenu, type ClientProfile } from '@/components/client-profile-menu';
 import { PortfolioGallery } from '@/components/portfolio-gallery';
-import { ClientTestimonials } from '@/components/client-testimonials';
 import { ServiceFeatures } from '@/components/service-features';
 import { TrustGuarantees } from '@/components/trust-guarantees';
 import { PaymentCards } from '@/components/payment-cards';
@@ -42,8 +41,22 @@ const PlanetCanvas = lazy(() => import('@/components/planet-canvas'));
 const queryClient = new QueryClient();
 const profileQueryKey = ['client-profile'];
 const signInLabels: Record<Locale, string> = {
-  ar: 'تسجيل الدخول', en: 'Sign in', fr: 'Se connecter', es: 'Iniciar sesión', de: 'Anmelden',
+  ar: 'بوابة العملاء', en: 'Client portal', fr: 'Espace client', es: 'Área de clientes', de: 'Kundenbereich',
 };
+const SUPPORTED_LOCALES: Locale[] = ['ar', 'en', 'fr', 'es', 'de'];
+const LOCALE_STORAGE_KEY = 'elite-pro-locale';
+
+function resolveInitialLocale(): Locale {
+  try {
+    const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY);
+    if (saved && (SUPPORTED_LOCALES as string[]).includes(saved)) return saved as Locale;
+  } catch {
+    // Storage unavailable; fall through to browser language detection.
+  }
+  const browserLocale = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase().split('-')[0];
+  return (SUPPORTED_LOCALES as string[]).includes(browserLocale) ? (browserLocale as Locale) : 'en';
+}
+
 const configuredApiOrigin = import.meta.env.VITE_API_BASE_URL?.trim();
 if (configuredApiOrigin) setBaseUrl(configuredApiOrigin);
 
@@ -68,7 +81,7 @@ function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [selectedService, setSelectedService] = useState('');
-  const [locale, setLocale] = useState<Locale>('ar');
+  const [locale, setLocale] = useState<Locale>(() => resolveInitialLocale());
   const [soundEnabled, setSoundEnabled] = useState(() => {
     try {
       return window.localStorage.getItem('elite-pro-ui-sounds') === 'enabled';
@@ -78,6 +91,14 @@ function Home() {
   });
   const copy = translations[locale];
   const direction = locale === 'ar' ? 'rtl' : 'ltr';
+  const updateLocale = (next: Locale) => {
+    setLocale(next);
+    try {
+      window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
+    } catch {
+      // Language still applies for this session if storage is unavailable.
+    }
+  };
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -156,7 +177,7 @@ function Home() {
             <div className="nav-controls">
               <label className="language-picker">
                 <span className="sr-only">{copy.language}</span>
-                <select id="language-select" aria-label={copy.language} value={locale} onChange={(event) => setLocale(event.target.value as Locale)} data-testid="language-select">
+                <select id="language-select" aria-label={copy.language} value={locale} onChange={(event) => updateLocale(event.target.value as Locale)} data-testid="language-select">
                   {localeOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
                 </select>
               </label>
@@ -199,7 +220,7 @@ function Home() {
         <div className="mobile-menu-controls">
           <label className="language-picker">
             <span className="sr-only">{copy.language}</span>
-            <select id="mobile-language-select" aria-label={copy.language} value={locale} onChange={(event) => setLocale(event.target.value as Locale)}>
+            <select id="mobile-language-select" aria-label={copy.language} value={locale} onChange={(event) => updateLocale(event.target.value as Locale)}>
               {localeOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
             </select>
           </label>
@@ -261,7 +282,6 @@ function Home() {
       </section>
 
       <PortfolioGallery copy={copy} />
-      <ClientTestimonials locale={locale} />
       {!profile && !profileQuery.isLoading && (
         <NewsletterDemo
           copy={copy}
