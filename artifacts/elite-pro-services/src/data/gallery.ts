@@ -26,6 +26,7 @@ export type GalleryMetadata = {
   category: GalleryCategory;
   description: GalleryDescription;
   location: GalleryLocation;
+  url?: string;
 };
 
 export const galleryMetadata: GalleryMetadata[] = [
@@ -59,13 +60,13 @@ export const galleryMetadata: GalleryMetadata[] = [
   { fileName: '28-original-adf9859c0e8a3a0cf8f35c986056a9a9-300x225.webp', title: 'Digital Product Interface', category: 'mobileApp', description: 'appVisual', location: 'global' },
   { fileName: '29-original-da0a07d31eabd9b48b5647659ae6685a.webp', title: 'Portfolio Builder App', category: 'mobileApp', description: 'appVisual', location: 'global' },
   { fileName: '30-original-ef4b94a25755f759aac7e4a233eca1bc-300x225.webp', title: 'Mobile Finance Interface', category: 'mobileApp', description: 'appVisual', location: 'global' },
-  { fileName: '31-screencapture-lamaisonvalmont-en-2026-03-31-05_40_55-768x2850.png', title: 'La Maison Valmont', category: 'reference', description: 'siteReference', location: 'global' },
-  { fileName: '32-screencapture-magnaprocnst-2026-03-31-05_28_20-scaled.png', title: 'Magna Pro Construction', category: 'reference', description: 'siteReference', location: 'global' },
-  { fileName: '33-screencapture-ogroup-2026-03-31-05_44_19-scaled.png', title: 'O Group', category: 'reference', description: 'siteReference', location: 'global' },
-  { fileName: '34-screencapture-realcar-nyc-2026-03-31-05_46_51-290x1536.png', title: 'RealCar NYC', category: 'reference', description: 'siteReference', location: 'global' },
-  { fileName: '35-screencapture-stewartcorealty-2026-03-31-02_03_59-scaled.png', title: 'StewartCo Realty', category: 'reference', description: 'siteReference', location: 'global' },
-  { fileName: '36-screencapture-supersnouts-2026-03-31-05_32_42-scaled.png', title: 'Super Snouts', category: 'reference', description: 'siteReference', location: 'global' },
-  { fileName: '37-screencapture-telhaclarke-au-2026-03-31-05_36_35-150x1024.png', title: 'Telha Clarke', category: 'reference', description: 'siteReference', location: 'global' },
-  { fileName: '38-screencapture-velasmeetingsmexico-2026-03-31-02_09_45-768x3518.png', title: 'Velas Meetings Mexico', category: 'reference', description: 'siteReference', location: 'global' },
-  { fileName: '39-screencapture-westsideprolandscape-2026-03-31-05_38_47-scaled.png', title: 'Westside Pro Landscaping', category: 'reference', description: 'siteReference', location: 'global' },
+  { fileName: '31-screencapture-lamaisonvalmont-en-2026-03-31-05_40_55-768x2850.png', title: 'La Maison Valmont', category: 'reference', description: 'siteReference', location: 'global', url: 'https://www.lamaisonvalmont.com' },
+  { fileName: '32-screencapture-magnaprocnst-2026-03-31-05_28_20-scaled.png', title: 'Magna Pro Construction', category: 'reference', description: 'siteReference', location: 'global', url: 'https://www.magnaprocnst.com' },
+  { fileName: '33-screencapture-ogroup-2026-03-31-05_44_19-scaled.png', title: 'O Group', category: 'reference', description: 'siteReference', location: 'global', url: 'https://www.ogroup.com' },
+  { fileName: '34-screencapture-realcar-nyc-2026-03-31-05_46_51-290x1536.png', title: 'RealCar NYC', category: 'reference', description: 'siteReference', location: 'global', url: 'https://www.realcar.nyc' },
+  { fileName: '35-screencapture-stewartcorealty-2026-03-31-02_03_59-scaled.png', title: 'StewartCo Realty', category: 'reference', description: 'siteReference', location: 'global', url: 'https://www.stewartcorealty.com' },
+  { fileName: '36-screencapture-supersnouts-2026-03-31-05_32_42-scaled.png', title: 'Super Snouts', category: 'reference', description: 'siteReference', location: 'global', url: 'https://www.supersnouts.com' },
+  { fileName: '37-screencapture-telhaclarke-au-2026-03-31-05_36_35-150x1024.png', title: 'Telha Clarke', category: 'reference', description: 'siteReference', location: 'global', url: 'https://www.telhaclarke.com.au' },
+  { fileName: '38-screencapture-velasmeetingsmexico-2026-03-31-02_09_45-768x3518.png', title: 'Velas Meetings Mexico', category: 'reference', description: 'siteReference', location: 'global', url: 'https://www.velasmeetingsmexico.com' },
+  { fileName: '39-screencapture-westsideprolandscape-2026-03-31-05_38_47-scaled.png', title: 'Westside Pro Landscaping', category: 'reference', description: 'siteReference', location: 'global', url: 'https://www.westsideprolandscape.com' },
 ];

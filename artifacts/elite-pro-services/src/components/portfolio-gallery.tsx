@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
-import { ArrowUpLeft, ChevronLeft, ChevronRight, MapPin, X } from 'lucide-react';
+import { ArrowUpLeft, ChevronLeft, ChevronRight, ExternalLink, MapPin, X } from 'lucide-react';
 import { galleryMetadata, type GalleryMetadata } from '@/data/gallery';
 import type { SiteCopy } from '@/data/translations';
 
@@ -103,7 +103,9 @@ export function PortfolioGallery({ copy }: PortfolioGalleryProps) {
                 </span>
                 <span className="project-description">
                   <span className="meta-label">{galleryCopy.descriptionLabel}</span>
-                  <span>{copy.galleryDescriptions[item.description]}</span>
+                  {item.url
+                    ? <span className="project-url">{item.url.replace(/^https?:\/\/(www\.)?/, '')}</span>
+                    : <span>{copy.galleryDescriptions[item.description]}</span>}
                 </span>
                 <span className="project-location">
                   <MapPin size={13} aria-hidden="true" />
@@ -166,7 +168,25 @@ export function PortfolioGallery({ copy }: PortfolioGalleryProps) {
                   <span className="meta-label">{galleryCopy.locationLabel}:</span>
                   <span>{copy.locations[activeItem.location]}</span>
                 </div>
-                {activeItem.category === 'reference' && <p className="reference-note">{galleryCopy.referenceNote}</p>}
+                {activeItem.url ? (
+                  <a
+                    className="reference-link"
+                    href={activeItem.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
+                      marginTop: '0.75rem', padding: '0.65rem 1.1rem', borderRadius: '999px',
+                      textDecoration: 'none', fontWeight: 600, width: 'fit-content',
+                    }}
+                    data-testid="reference-visit-link"
+                  >
+                    {copy.galleryDescriptions.siteReference}
+                    <ExternalLink size={15} aria-hidden="true" />
+                  </a>
+                ) : (
+                  <p className="reference-note">{galleryCopy.referenceNote}</p>
+                )}
               </aside>
             </div>
           </div>

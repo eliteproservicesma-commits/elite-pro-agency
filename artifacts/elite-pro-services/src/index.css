@@ -1072,3 +1072,22 @@ body { max-width:100%; overflow-x:clip; margin:0; background:#10121a; }
   .review-card { transition:none; }
   .review-card:hover { transform:none; }
 }
+
+.reference-link {
+  color: var(--accent, #e8912d);
+  border: 1px solid color-mix(in srgb, var(--accent, #e8912d) 45%, transparent);
+  background: color-mix(in srgb, var(--accent, #e8912d) 12%, transparent);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.reference-link:hover {
+  background: color-mix(in srgb, var(--accent, #e8912d) 24%, transparent);
+  transform: translateY(-2px);
+}
+
+.project-url {
+  color: var(--accent, #e8912d);
+  font-weight: 600;
+  font-size: 0.85em;
+  word-break: break-all;
+}

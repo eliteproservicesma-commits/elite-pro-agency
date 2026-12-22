@@ -68,7 +68,16 @@ function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [selectedService, setSelectedService] = useState('');
-  const [locale, setLocale] = useState<Locale>('ar');
+  const [locale, setLocale] = useState<Locale>(() => {
+    try {
+      const saved = window.localStorage.getItem('elite-pro-locale');
+      if (saved && saved in translations) return saved as Locale;
+    } catch {
+      // Storage unavailable: fall through to browser language detection.
+    }
+    const browserLang = typeof navigator !== 'undefined' ? navigator.language.slice(0, 2).toLowerCase() : '';
+    return browserLang in translations ? (browserLang as Locale) : 'ar';
+  });
   const [soundEnabled, setSoundEnabled] = useState(() => {
     try {
       return window.localStorage.getItem('elite-pro-ui-sounds') === 'enabled';
@@ -82,6 +91,11 @@ function Home() {
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = direction;
+    try {
+      window.localStorage.setItem('elite-pro-locale', locale);
+    } catch {
+      // Language preference remains available for this session when storage is unavailable.
+    }
   }, [direction, locale]);
 
   useEffect(() => {
