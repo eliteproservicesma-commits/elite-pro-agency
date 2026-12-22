@@ -8,27 +8,27 @@ const copy: Record<Locale, { eyebrow: string; title: string; items: string[] }> 
   ar: {
     eyebrow: 'التزامنا / 07',
     title: 'تعاون واضح من البداية.',
-    items: ['تسليم بالمراحل مع مراجعة', 'تعديلات محددة فالعرض', 'تواصل مباشر بالواتساب والبريد', 'خلاص على مراحل: نص قبل ونص فالتسليم'],
+    items: ['الأمان والتشفير الكامل', 'نمو المبيعات والعائد على الاستثمار', 'دعم وتواصل مباشر 24/7', 'خطط دفع مرنة وآمنة'],
   },
   en: {
     eyebrow: 'Our commitment / 07',
     title: 'A clear, considered partnership.',
-    items: ['Staged delivery with review', 'Revisions defined in the proposal', 'Direct contact on WhatsApp and email', 'Phased payment: half upfront, half on delivery'],
+    items: ['100% Security & Full Encryption', 'Sales Growth & High ROI', '24/7 Direct Client Support', 'Flexible & Secure Payment Plans'],
   },
   fr: {
     eyebrow: 'Notre engagement / 07',
     title: 'Un partenariat clair dès le départ.',
-    items: ['Livraison par étapes avec validation', 'Révisions définies dans le devis', 'Contact direct sur WhatsApp et e-mail', 'Paiement échelonné : moitié à l’avance, moitié à la livraison'],
+    items: ['Sécurité et chiffrement complets', 'Croissance des ventes et retour sur investissement', 'Assistance client directe 24/7', 'Plans de paiement flexibles et sécurisés'],
   },
   es: {
     eyebrow: 'Nuestro compromiso / 07',
     title: 'Una colaboración clara desde el inicio.',
-    items: ['Entrega por fases con revisión', 'Revisiones definidas en el presupuesto', 'Contacto directo por WhatsApp y email', 'Pago por fases: mitad al inicio, mitad en la entrega'],
+    items: ['Seguridad y cifrado completos', 'Crecimiento de ventas y alto retorno', 'Atención directa al cliente 24/7', 'Planes de pago flexibles y seguros'],
   },
   de: {
     eyebrow: 'Unser Versprechen / 07',
     title: 'Klare Zusammenarbeit von Anfang an.',
-    items: ['Lieferung in Phasen mit Abstimmung', 'Im Angebot festgelegte Korrekturen', 'Direkter Kontakt per WhatsApp und E-Mail', 'Zahlung in Schritten: Hälfte vorab, Hälfte bei Lieferung'],
+    items: ['100 % Sicherheit und Verschlüsselung', 'Umsatzwachstum und hoher ROI', 'Direkter Kundensupport rund um die Uhr', 'Flexible und sichere Zahlungspläne'],
   },
 };
 
