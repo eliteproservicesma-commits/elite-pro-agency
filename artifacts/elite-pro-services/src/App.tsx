@@ -47,6 +47,8 @@ const signInLabels: Record<Locale, string> = {
 const configuredApiOrigin = import.meta.env.VITE_API_BASE_URL?.trim();
 if (configuredApiOrigin) setBaseUrl(configuredApiOrigin);
 
+const EmptyFallback = () => null;
+
 function Home() {
   const [location] = useLocation();
   const profileQuery = useQuery<ClientProfile | null>({
@@ -153,7 +155,13 @@ function Home() {
 
   return (
     <main className="site-shell" dir={direction} lang={locale}>
-      <div className="planet-canvas" aria-hidden="true"><Suspense fallback={null}><PlanetCanvas /></Suspense></div>
+      <div className="planet-canvas" aria-hidden="true">
+        <ErrorBoundary FallbackComponent={EmptyFallback}>
+          <Suspense fallback={null}>
+            <PlanetCanvas />
+          </Suspense>
+        </ErrorBoundary>
+      </div>
       <header className="topbar">
         <div className="nav-inner">
           <a href="#home" className="brand" aria-label={`Elite Pro Services — ${copy.nav.home}`}>
@@ -366,8 +374,6 @@ function Home() {
 
 function Router() {
   return (
-    // Keep a shared shell (sidebar, navbar) outside the boundary so it
-    // survives a page crash.
     <RoutedErrorBoundary>
       <Switch>
         <Route path="/" component={Home} />
